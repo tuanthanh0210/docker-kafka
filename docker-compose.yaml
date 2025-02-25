@@ -14,6 +14,11 @@ services:
       - |
         chown -R 1001:1001 /bitnami
         exec /entrypoint.sh /run.sh
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 0.5G
     environment:
       # KRaft settings
       - KAFKA_CFG_NODE_ID=0
