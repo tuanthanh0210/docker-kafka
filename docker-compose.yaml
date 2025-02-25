@@ -73,5 +73,16 @@ services:
           cpus: '0.5'
           memory: 0.5G
 
+  # Debezium UI
+  debezium-ui:
+    container_name: debezium-ui
+    image: quay.io/debezium/debezium-ui:2.4
+    ports:
+      - "8084:8080"
+    environment:
+      - KAFKA_CONNECT_URIS=http://debezium:8083
+    depends_on:
+      - debezium
+
 # volumes:
 #   kafka_data:
