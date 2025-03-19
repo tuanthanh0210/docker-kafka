@@ -1,0 +1,38 @@
+{
+  "name": "rimosafe-multisig-connector",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "plugin.name": "pgoutput",
+    "database.hostname": "10.148.161.3",
+    "database.port": "5432",
+    "database.user": "debezium",
+    "database.password": "dK9#mP2$vL5nX8@jR4",
+    "database.dbname": "indexer-mainnet-v2",
+    "database.server.name": "rimosafe-multisig",
+    "table.include.list": "public.events",
+    "slot.name": "debezium_rimosafe_multisig_slot",
+    "topic.prefix": "rimosafe-multisig",
+    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "key.converter.schemas.enable": "false",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable": "false",
+    "database.history.kafka.bootstrap.servers": "34.69.158.56:9094",
+    "database.history.kafka.topic": "schema-changes.postgres",
+    "decimal.handling.mode": "string",
+    "time.precision.mode": "adaptive",
+    "schema.include.list": "public",
+    "tombstones.on.delete": "false",
+    "publication.name": "debezium_publication",
+    "publication.autocreate.mode": "disabled",
+
+    "snapshot.mode": "never",
+
+    "transforms": "FilterEvents,RouteToRimoSafeMultisig",
+    "transforms.FilterEvents.language": "jsr223.javascript",
+    "transforms.FilterEvents.type": "io.debezium.transforms.Filter",
+    "transforms.FilterEvents.condition": "value.get('after') != null && (value.get('after').get('indexed_type') == '0x1::multisig_account::CreateTransactionEvent' || value.get('after').get('indexed_type') == '0x1::multisig_account::AddOwnersEvent' || value.get('after').get('indexed_type') == '0x1::multisig_account::RemoveOwnersEvent' || value.get('after').get('indexed_type') == '0x1::multisig_account::TransactionExecutionFailedEvent' || value.get('after').get('indexed_type') == '0x1::multisig_account::TransactionExecutionSucceededEvent' || value.get('after').get('indexed_type') == '0x1::multisig_account::ExecuteRejectedTransactionEvent' || value.get('after').get('indexed_type') == '0x1::multisig_account::VoteEvent')",
+    "transforms.RouteToRimoSafeMultisig.type": "org.apache.kafka.connect.transforms.RegexRouter",
+    "transforms.RouteToRimoSafeMultisig.regex": ".*",
+    "transforms.RouteToRimoSafeMultisig.replacement": "RimoSafe_Multisig"
+  }
+}

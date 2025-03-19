@@ -1,0 +1,36 @@
+{
+  "name": "flip-vault-dev-connector",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "plugin.name": "pgoutput",
+    "database.hostname": "10.148.161.3",
+    "database.port": "5432",
+    "database.user": "debezium",
+    "database.password": "dK9#mP2$vL5nX8@jR4",
+    "database.dbname": "indexer-testnet",
+    "database.server.name": "flip-vault-dev",
+    "table.include.list": "public.events",
+    "slot.name": "debezium_flip_vault_dev_slot",
+    "topic.prefix": "flip-vault-dev",
+    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "key.converter.schemas.enable": "false",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable": "false",
+    "database.history.kafka.bootstrap.servers": "34.69.158.56:9094",
+    "database.history.kafka.topic": "schema-changes.postgres",
+    "decimal.handling.mode": "string",
+    "time.precision.mode": "adaptive",
+    "schema.include.list": "public",
+    "tombstones.on.delete": "false",
+    "publication.name": "debezium_publication",
+    "publication.autocreate.mode": "disabled",
+
+    "transforms": "FilterEvents,RouteToFlipVaultDev",
+    "transforms.FilterEvents.language": "jsr223.javascript",
+    "transforms.FilterEvents.type": "io.debezium.transforms.Filter",
+    "transforms.FilterEvents.condition": "value.get('after') != null && value.get('after').get('module_address') == '0xaca57e97ff9550143a6a32c4c7c6cb687936ba9039b58f0a584168a14b32dca8'",
+    "transforms.RouteToFlipVaultDev.type": "org.apache.kafka.connect.transforms.RegexRouter",
+    "transforms.RouteToFlipVaultDev.regex": ".*",
+    "transforms.RouteToFlipVaultDev.replacement": "FlipVault_Dev"
+  }
+}
