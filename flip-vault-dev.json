@@ -25,6 +25,7 @@
     "publication.name": "debezium_publication",
     "publication.autocreate.mode": "disabled",
 
+    // deprecated
     "transforms": "FilterEvents,RouteToFlipVaultDev",
     "transforms.FilterEvents.language": "jsr223.javascript",
     "transforms.FilterEvents.type": "io.debezium.transforms.Filter",
