@@ -32,5 +32,15 @@
     "transforms.RouteToFlipVaultDev.type": "org.apache.kafka.connect.transforms.RegexRouter",
     "transforms.RouteToFlipVaultDev.regex": ".*",
     "transforms.RouteToFlipVaultDev.replacement": "FlipVault_Dev"
+
+    // edit
+    "transforms": "unwrap,route",
+    "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
+    "transforms.unwrap.drop.tombstones": "true",
+    "transforms.unwrap.add.headers": "before,after,op,source.ts_ms,source.db,source.schema,source.table",
+
+    "transforms.route.type": "org.apache.kafka.connect.transforms.RegexRouter",
+    "transforms.route.regex": ".*",
+    "transforms.route.replacement": "postgres_cdc"
   }
 }
